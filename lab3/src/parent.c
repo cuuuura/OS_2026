@@ -126,9 +126,7 @@ int main(void) {
                 got = 1;
             }
             sem_post(sem);
-
-            /* страховка от любой смерти child (крах, kill, ошибки старта),
-               которую флаг alive не успел выставить */
+            
             if (!got && waitpid(child, NULL, WNOHANG) == child) {
                 status = '2';
                 got = 1;
