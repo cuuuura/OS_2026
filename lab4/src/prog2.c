@@ -5,8 +5,8 @@
 
 /* N2: загрузка в рантайме по относительным путям, "0" переключает реализацию. */
 int main(void) {
-    void *h1 = dlopen("./libimpl1.so", RTLD_NOW | RTLD_LOCAL);
-    void *h2 = dlopen("./libimpl2.so", RTLD_NOW | RTLD_LOCAL);
+    void *h1 = dlopen("./build/libimpl1.so", RTLD_NOW | RTLD_LOCAL);
+    void *h2 = dlopen("./build/libimpl2.so", RTLD_NOW | RTLD_LOCAL);
     if (!h1 || !h2) { print_err("error: dlopen\n"); return 1; }
 
     gcd_func g[2]; sort_func s[2];
